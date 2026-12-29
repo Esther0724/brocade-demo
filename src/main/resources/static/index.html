@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>锦绣云织 - 壮锦随机平铺</title>
+    <style>
+        body { margin: 0; padding: 0; text-align: center; font-family: 'Microsoft YaHei', sans-serif; background-color: #1a1a1a; color: #fff; }
+
+        /* 展示区样式 */
+        #brocadeCanvas {
+            width: 100vw;
+            height: 80vh;
+            background-color: #2c2c2c;
+            /* 核心：无缝平铺 */
+            background-repeat: repeat;
+            /* 控制图案大小，如果觉得图太大或太小，调这个 300px 即可 */
+            background-size: 300px 300px;
+            border-top: 5px solid #c3272b;
+            /* 加个平滑过渡效果，换图时不突兀 */
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        button {
+            padding: 15px 40px; font-size: 20px; cursor: pointer;
+            background: #c3272b; color: #ffd700; border: 2px solid #ffd700;
+            border-radius: 5px; margin: 20px 0; font-weight: bold; letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+        button:hover { background: #a52a2a; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<h1>🧵 锦绣云织 - 壮锦随机展示</h1>
+<button onclick="loadRandomPattern()">✨ 随机织一块壮锦</button>
+
+<!-- 壮锦展示区 -->
+<div id="brocadeCanvas"></div>
+
+<script>
+    const canvasDiv = document.getElementById('brocadeCanvas');
+
+    async function loadRandomPattern() {
+        try {
+            // 1. 调用后端接口，拿随机图片的路径
+            const response = await fetch('/api/random-pattern');
+            const imagePath = await response.text();
+
+            // 2. 把图片设置成 div 的背景
+            canvasDiv.style.backgroundImage = `url('${imagePath}')`;
+
+        } catch (error) {
+            console.error("加载图片失败:", error);
+        }
+    }
+
+    // 页面加载时默认来一次
+    window.onload = loadRandomPattern;
+</script>
+</body>
+</html>
